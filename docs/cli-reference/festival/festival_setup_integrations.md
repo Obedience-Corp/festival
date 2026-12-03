@@ -19,12 +19,13 @@ festival setup integrations [flags]
 ### Options
 
 ```
-      --check          inspect without changing configuration
-      --disable        remove owned startup blocks and remember the opt-out
-      --enable         enable automatic integration after an opt-out
-  -h, --help           help for integrations
-      --json           emit a structured readiness report
-      --shell string   shell name or absolute executable (defaults to login shell; both installed PowerShell editions on Windows)
+      --check             inspect without changing configuration
+      --disable           remove owned startup blocks and remember the opt-out
+      --enable            enable automatic integration after an opt-out
+  -h, --help              help for integrations
+      --json              emit a structured readiness report
+      --keep-path-order   stop adding, and remove, the provider block Festival writes at the end of your startup files, so a PATH line of yours after Festival's helper wins over the shims; the helper still puts the shims first where it runs (undo with --enable)
+      --shell string      shell name or absolute executable (defaults to login shell; both installed PowerShell editions on Windows)
 ```
 
 ### Options inherited from parent commands
