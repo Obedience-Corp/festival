@@ -54,17 +54,37 @@ Two fresh.yaml settings decide what happens to workitems whose work looks done:
                      non-move, "sweep" promotes automatically (the pre-2026-08
                      behavior), "off" skips it. This is the same work
                      'camp workitem sweep' performs.
-  merged_workitems   Tier 2, per project. A workitem whose branch merged is
-                     inferred evidence, so it never auto-promotes: "prompt"
-                     asks on a TTY and reports otherwise, "report" prints the
-                     exact promote commands to run, "off" skips it.
+  merged_workitems   The landed pass, once per run after tier 1. A workitem
+                     whose primary links' work is on their default branches
+                     (merged worktree branches, or WI- tagged commits landed
+                     directly) is inferred evidence, so it never auto-promotes:
+                     "prompt" asks on a TTY and reports otherwise, "report"
+                     prints the exact promote commands, "off" reads no git.
+                     Skip is remembered until newer work lands. Only items
+                     with a primary link are checked ('camp workitem link'):
+                     tagged commits alone do not say which repositories hold
+                     an item's work. Items whose workflow run is active, or
+                     whose latest run has not completed, are skipped: their
+                     own loop says they are still in progress.
+
+When prune deletes a linked worktree's branch and the deletion proves work
+merged, camp records the merge on that link, whatever merged_workitems says:
+that is a fact, not a decision. Proof is a squash or patch-id match, a merged
+pull request head, the item's tagged commits on the default branch, a tip
+that arrived with this run's pull, or a tip committed at or after the link
+was created that reached the default branch through a merge; for those two,
+no other branch may share or build on the tip. A branch with no commits of
+its own, a worktree linked after its commits, or an untagged local
+fast-forward is not proof; such items are held with the promote command. Only tags carrying this
+camp's id count.
 
 completed_runs asks rather than sweeps because a completed workflow run is not
 the same claim for every kind of work. For a bug or a chore the loop was the
 work. For explore and research it means findings now exist and need a home, so
 the prompt offers to route them into docs/ instead of burying them. For a design
 it means a specification exists that nobody has built yet, so a completed run
-never promotes one; a design waits for a merged branch or a completed festival.
+never promotes one on its own: the landed pass asks once its linked work has
+landed, and lists a design with no linked project so you can link or promote it.
 
 Both settings are configured in fresh.yaml, not by flags. See
 'camp fresh configure'.

@@ -18,9 +18,9 @@ What a completed run entitles a workitem to depends on its type:
   bug, chore, feature, custom   The loop was the work, so the item is promoted
                                 to its local dungeon/completed.
   explore, research             The loop produced findings that need a home.
-  design                        Never promoted here: a design is done when it is
-                                implemented, so it waits for a merged branch or a
-                                completed festival instead.
+  design                        Never promoted on its run alone: a design is done
+                                when its run completed and the work its primary
+                                links name has landed on their default branches.
 
 Without --prompt the command promotes what it can and reports the rest, which is
 what an agent or a script wants. With --prompt it asks per item on a terminal and
@@ -32,9 +32,21 @@ is left alone (a session is probably still working in it), and without --prompt 
 directory holding a link is left alone too rather than moved out from under
 whoever holds it. Both are reported with their reason.
 
-Only loop-completion evidence (workflow_run_completed) drives this sweep;
-merged-branch evidence is handled separately by camp fresh. Festivals and intents
-are excluded.
+Only loop-completion evidence (workflow_run_completed) promotes automatically.
+After it, the landed pass reads local git (it never fetches) for every active
+workitem with primary links: when all of them have landed (tagged commits on the
+default branch, a merged worktree branch, or a merge camp fresh recorded at
+prune), the item is listed with its promote command, or asked about with
+--prompt. Skip remembers the evidence and asks again only when newer work lands.
+An item with something landed and something still open is listed as held, with
+the reason. A design whose run completed with nothing landed is reported as
+awaiting implementation. Only items with a primary link (camp workitem link) are
+checked: tagged commits alone do not say which repositories hold an item's work,
+and only tags carrying this camp's id count. Items whose workflow run is active,
+or whose latest run has not completed, are skipped: their own loop says they are
+still in progress. merged_workitems in fresh.yaml set to off turns the landed
+pass off.
+Festivals are excluded, and intents only take part in the landed pass.
 
 Each item moves independently: a failure on one (dirty git state, a path
 collision at its destination) is reported and the sweep continues to the next.
