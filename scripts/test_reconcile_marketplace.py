@@ -2,6 +2,7 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -36,6 +37,77 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(publisher.verify_check_state([success, pending]), "pending")
         self.assertEqual(publisher.verify_check_state([dict(success, app={"id": 1})]), "pending")
         self.assertEqual(publisher.verify_check_state([dict(success, conclusion="failure")]), "failed")
+
+    def test_every_verify_on_signed_head_must_finish(self):
+        # v0.3.42: the approved pull_request run's verify (higher ID) finished
+        # while the signing workflow's dispatched Metadata verify still ran.
+        pr_run = {"id": 144266101107, "name": "verify", "app": {"id": 15368}, "status": "completed", "conclusion": "success"}
+        dispatch = dict(pr_run, id=144266067937, status="in_progress", conclusion=None)
+        self.assertEqual(publisher.verify_check_state([pr_run, dispatch]), "pending")
+        self.assertEqual(publisher.verify_check_state([pr_run, dict(dispatch, status="completed", conclusion="success")]), "success")
+        self.assertEqual(publisher.verify_check_state([pr_run, dict(dispatch, status="completed", conclusion="failure")]), "failed")
+
+    def merge_refusal(self, message, status="405"):
+        # gh api writes the error body to stdout and "gh: <message> (HTTP <status>)" to stderr.
+        body = json.dumps({"message": message, "documentation_url": "https://docs.github.com/rest/pulls/pulls#merge-a-pull-request", "status": status})
+        return subprocess.CalledProcessError(1, ("gh", "api", "--method", "PUT"), output=body)
+
+    def merge_round(self):
+        pr = {"state": "open", "head": {"ref": "release/test", "sha": "a" * 40, "repo": {"full_name": publisher.REPO}}, "base": {"ref": "main"}}
+        check = {"check_runs": [{"id": 1, "name": "verify", "app": {"id": 15368}, "status": "completed", "conclusion": "success"}]}
+        return [pr, check, {"workflow_runs": [self.verification_run()]}]
+
+    def test_required_check_in_progress_refusal_waits_then_merges(self):
+        in_progress = self.merge_refusal('Required status check "verify" is in progress.')
+        responses = [*self.merge_round(), in_progress, *self.merge_round(), {"merged": True}]
+        output = io.StringIO()
+        with patch.object(publisher, "gh_json", side_effect=responses) as gh, patch.object(publisher, "run", return_value="verified"), \
+                patch.object(publisher, "validate_candidate"), patch.object(publisher.time, "sleep") as sleep, contextlib.redirect_stdout(output):
+            publisher.wait_and_merge(Path("repo"), Path("metadata"), "base", "release/test", 1, {})
+        self.assertEqual(gh.call_count, 8)
+        self.assertIn(f"sha={'a' * 40}", gh.call_args.args)
+        sleep.assert_called_once_with(5)
+        self.assertIn("merge held", output.getvalue())
+
+    def test_required_check_still_in_progress_at_deadline_fails_with_reason(self):
+        in_progress = self.merge_refusal('Required status check "verify" is in progress.')
+        responses = [*self.merge_round(), in_progress, *self.merge_round(), in_progress]
+        with patch.object(publisher, "gh_json", side_effect=responses), patch.object(publisher, "run", return_value="verified"), \
+                patch.object(publisher, "validate_candidate"), patch.object(publisher.time, "sleep"), \
+                patch.object(publisher.time, "monotonic", side_effect=[0, 0, 0, 900]), contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(TimeoutError, "required check on aaaaaaaaaaaa never finished within 900s"):
+                publisher.wait_and_merge(Path("repo"), Path("metadata"), "base", "release/test", 1, {})
+
+    def test_other_merge_refusals_fail_at_once(self):
+        for refusal in (self.merge_refusal('Required status check "verify" is failing.'),
+                        self.merge_refusal("Head branch was modified. Review and try the merge again.", "409"),
+                        self.merge_refusal("Pull Request is not mergeable"),
+                        self.merge_refusal('Required status check "verify" is in progress.', "403"),
+                        subprocess.CalledProcessError(1, ("gh",), output="not json")):
+            with self.subTest(refusal=refusal.output):
+                with patch.object(publisher, "gh_json", side_effect=[*self.merge_round(), refusal]) as gh, patch.object(publisher, "run", return_value="verified"), \
+                        patch.object(publisher, "validate_candidate"), patch.object(publisher.time, "sleep") as sleep, contextlib.redirect_stdout(io.StringIO()):
+                    with self.assertRaises(subprocess.CalledProcessError):
+                        publisher.wait_and_merge(Path("repo"), Path("metadata"), "base", "release/test", 1, {})
+                self.assertEqual(gh.call_count, 4)
+                sleep.assert_not_called()
+
+    def test_real_gh_refusal_is_classified_from_its_error_body(self):
+        # A stand-in gh on PATH reproduces gh api's failure shape: JSON body on
+        # stdout, the one-line reason on stderr, exit status 1.
+        with tempfile.TemporaryDirectory() as directory:
+            fake = Path(directory) / "gh"
+            fake.write_text('#!/bin/sh\nprintf \'%s\' "$GH_FAKE_BODY"\necho "gh: $GH_FAKE_REASON" >&2\nexit 1\n')
+            fake.chmod(0o755)
+            cases = ((json.dumps({"message": 'Required status check "verify" is in progress.', "status": "405"}), True),
+                     (json.dumps({"message": 'Required status check "verify" is failing.', "status": "405"}), False),
+                     (json.dumps({"message": "Head branch was modified. Review and try the merge again.", "status": "409"}), False))
+            for body, held in cases:
+                env = {"PATH": f"{directory}:{os.environ['PATH']}", "GH_FAKE_BODY": body, "GH_FAKE_REASON": json.loads(body)["message"]}
+                with self.subTest(body=body), patch.dict(os.environ, env):
+                    with self.assertRaises(subprocess.CalledProcessError) as raised:
+                        publisher.gh_json("api", "--method", "PUT", f"repos/{publisher.REPO}/pulls/1/merge", "-f", "sha=" + "a" * 40)
+                    self.assertIs(publisher.required_check_in_progress(raised.exception), held)
 
     def test_generated_payload_cannot_expand_to_workflow_changes(self):
         with patch.object(publisher, "run", return_value=".github/workflows/sign.yml"):
