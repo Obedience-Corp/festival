@@ -14,6 +14,7 @@ import time
 REPO = "Obedience-Corp/marketplace"
 PACKAGES = ("camp-app", "festival", "festival-app")
 VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\Z")
+REQUIRED_CHECK_IN_PROGRESS = re.compile(r'Required status check "[^"]+" is in progress\.?')
 
 
 def run(*args, cwd=None):
@@ -70,13 +71,24 @@ def validate_candidate(root, base, expected):
 def verify_check_state(checks):
     # The branch protection also enforces the required check's GitHub App ID.
     # Never treat an empty/missing run or a check on a previous SHA as success.
+    # The signed head carries one verify per check suite: the approved
+    # pull_request run and the signing workflow's Metadata dispatch. GitHub
+    # refuses the merge while any of them is running, and check-run IDs do not
+    # follow run order, so every one must have finished green.
     relevant = [c for c in checks if c.get("name") == "verify" and c.get("app", {}).get("id") == 15368]
-    if not relevant:
+    if not relevant or any(c.get("status") != "completed" for c in relevant):
         return "pending"
-    latest = max(relevant, key=lambda c: c["id"])
-    if latest.get("status") != "completed":
-        return "pending"
-    return "success" if latest.get("conclusion") == "success" else "failed"
+    return "success" if all(c.get("conclusion") == "success" for c in relevant) else "failed"
+
+
+def required_check_in_progress(error):
+    """Report whether a failed merge call is GitHub holding a required check that is still running."""
+    try:
+        body = json.loads(error.output or "")
+    except (TypeError, ValueError):
+        return False
+    return (isinstance(body, dict) and str(body.get("status")) == "405" and
+            bool(REQUIRED_CHECK_IN_PROGRESS.fullmatch(body.get("message") or "")))
 
 
 def pr_verification_run(runs, sha, branch, number):
@@ -101,6 +113,7 @@ def validate_signed_candidate(root, metadata, base, sha, expected):
 def wait_and_merge(root, metadata, base, branch, number, expected, timeout=900):
     deadline = time.monotonic() + timeout
     last = None
+    held = None
     approved = set()
     while time.monotonic() < deadline:
         pr = gh_json("api", f"repos/{REPO}/pulls/{number}")
@@ -109,7 +122,7 @@ def wait_and_merge(root, metadata, base, branch, number, expected, timeout=900):
         if pr["state"] != "open" or pr["head"]["ref"] != branch or pr["head"]["repo"]["full_name"] != REPO or pr["base"]["ref"] != "main":
             raise RuntimeError("release PR identity/state changed")
         sha = pr["head"]["sha"]
-        checks = gh_json("api", f"repos/{REPO}/commits/{sha}/check-runs?per_page=100")["check_runs"]
+        checks = gh_json("api", f"repos/{REPO}/commits/{sha}/check-runs?filter=latest&per_page=100")["check_runs"]
         state = verify_check_state(checks)
         runs = gh_json("api", f"repos/{REPO}/actions/workflows/metadata.yml/runs?event=pull_request&head_sha={sha}&per_page=100")["workflow_runs"]
         verification = pr_verification_run(runs, sha, branch, number)
@@ -133,7 +146,19 @@ def wait_and_merge(root, metadata, base, branch, number, expected, timeout=900):
             validate_signed_candidate(root, metadata, base, sha, expected)
             # SHA is mandatory: a later signature/payload push must invalidate
             # this merge attempt. GitHub enforces protection; no admin bypass.
-            result = gh_json("api", "--method", "PUT", f"repos/{REPO}/pulls/{number}/merge", "-f", f"sha={sha}", "-f", "merge_method=squash")
+            try:
+                result = gh_json("api", "--method", "PUT", f"repos/{REPO}/pulls/{number}/merge", "-f", f"sha={sha}", "-f", "merge_method=squash")
+            except subprocess.CalledProcessError as error:
+                # GitHub can still report a required check as running after the
+                # check-run reads above, so that one refusal means wait. Every
+                # other refusal (moved head, failing check, closed PR) is final.
+                if not required_check_in_progress(error):
+                    raise
+                held = sha
+                print(f"{branch}: {sha[:12]} merge held: GitHub still reports the required check in progress", flush=True)
+                last = (sha, "held")
+                time.sleep(5)
+                continue
             if not result.get("merged"):
                 raise RuntimeError(f"protected merge failed: {result.get('message')}")
             return
@@ -149,6 +174,8 @@ def wait_and_merge(root, metadata, base, branch, number, expected, timeout=900):
             else:
                 raise RuntimeError("signed release revision failed required verification")
         time.sleep(5)
+    if held is not None and held == last[0]:
+        raise TimeoutError(f"GitHub's required check on {held[:12]} never finished within {timeout}s, so the protected merge never ran: https://github.com/{REPO}/pull/{number}; rerun reconciliation")
     raise TimeoutError(f"signed promotion still pending: https://github.com/{REPO}/pull/{number}; rerun reconciliation")
 
 
