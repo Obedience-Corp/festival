@@ -32,4 +32,5 @@ These guides describe **Obey v0.2.3**, used with Festival v0.3.25.
 - [Configuration]({{< ref "/obey/configuration" >}}): provider profiles, credentials, defaults, and per-camp settings.
 - [Everyday use]({{< ref "/obey/usage" >}}): observe sessions, run prompts, and use the developer commands.
 - [Troubleshooting]({{< ref "/obey/troubleshooting" >}}): resolve installation, connection, provider, and session problems.
+- [Local model servers]({{< ref "/obey/local-models" >}}): connect your own llama.cpp server, with a Qwen4 example.
 - [obey reference]({{< ref "/cli-reference/obey" >}}) and [ob reference]({{< ref "/cli-reference/ob" >}}): command syntax and flags.
