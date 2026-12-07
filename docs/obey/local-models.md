@@ -75,8 +75,13 @@ cd ~/models/qwen4
   --host 127.0.0.1 --port 12500 \
   -ngl 99 --n-cpu-moe 20 -c 131072 -np 1 -fa on --jinja \
   --cache-type-k q8_0 --cache-type-v q8_0 --cache-ram 0 \
-  --load-mode mmap --lazy-mode on -b 2048 -ub 1024
+  --load-mode mmap --lazy-mode on -b 2048 -ub 1024 \
+  --sse-ping-interval -1
 ```
+
+Keep `--sse-ping-interval -1`. By default `llama-server` sends a keep-alive ping
+after 30 quiet seconds, which Obey 0.11.0 cannot read. Long prompts then fail with
+`provider error 7004: OpenAI request failed`.
 
 Leave it running. In another terminal, `curl http://127.0.0.1:12500/health`
 returns `{"status":"ok"}` once the model has loaded.
