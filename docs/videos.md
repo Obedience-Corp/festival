@@ -19,6 +19,7 @@ Walkthroughs, demos, and speed runs of Festival in real use. Find new videos on 
 ## Start Here
 
 <div class="video-grid">
+<a class="video-card" href="https://youtu.be/BXhD7zDU7u0"><img loading="lazy" src="https://i.ytimg.com/vi/BXhD7zDU7u0/hqdefault.jpg" alt="Festival App in 4 Minutes: AI Coding Agents That Run Until the Plan Is Done"><div class="video-card__title">Festival App in 4 Minutes: AI Coding Agents That Run Until the Plan Is Done</div></a>
 <a class="video-card" href="https://youtu.be/5Us2uoWvdwM"><img loading="lazy" src="https://i.ytimg.com/vi/5Us2uoWvdwM/hqdefault.jpg" alt="Building fest.build with fest.build"><div class="video-card__title">Building fest.build with fest.build</div></a>
 <a class="video-card" href="https://youtu.be/sqLdWwM70-Q"><img loading="lazy" src="https://i.ytimg.com/vi/sqLdWwM70-Q/hqdefault.jpg" alt="Engineering a Hierarchical AI Agent Planning System (2 Weeks to 30 Minutes)"><div class="video-card__title">Engineering a Hierarchical AI Agent Planning System (2 Weeks &rarr; 30 Minutes)</div></a>
 </div>
