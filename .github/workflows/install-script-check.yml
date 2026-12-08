@@ -1,0 +1,21 @@
+name: Check install script
+
+on:
+  pull_request:
+    paths:
+      - 'install.sh'
+      - 'scripts/test_release_metadata_fallback.sh'
+      - 'scripts/test_completion_assets.sh'
+      - '.github/workflows/install-script-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: bash scripts/test_release_metadata_fallback.sh
+      - run: bash scripts/test_completion_assets.sh
