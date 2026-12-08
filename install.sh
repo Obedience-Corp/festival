@@ -106,7 +106,42 @@ get_release_metadata() {
         printf '%s\n' "$metadata"
         return 0
     fi
-    curl -fsSL "$url"
+    if metadata=$(curl -fsSL "$url"); then
+        printf '%s\n' "$metadata"
+        return 0
+    fi
+    # GitHub refuses anonymous API requests once an IP has used its hourly
+    # quota, which shared CI runners and NAT'd networks reach. The public
+    # release pages are not rate limited; read the same two fields from them.
+    public_release_metadata "$version"
+}
+
+# Build the tag_name and browser_download_url lines the extractors read, from
+# github.com's public release pages instead of the API.
+public_release_metadata() {
+    local version="${1:-latest}" tag url
+    if [ "$version" = "latest" ]; then
+        url=$(curl -fsSL -o /dev/null -w '%{url_effective}' "https://github.com/${REPO}/releases/latest") || return 1
+        tag="${url##*/releases/tag/}"
+        if [ -z "$tag" ] || [ "$tag" = "$url" ]; then
+            return 1
+        fi
+    else
+        tag="$version"
+    fi
+    local page assets
+    page=$(curl -fsSL "https://github.com/${REPO}/releases/expanded_assets/${tag}") || return 1
+    assets=$(printf '%s\n' "$page" \
+        | grep -oE "href=\"/${REPO}/releases/download/${tag}/[^\"]+\"" \
+        | sed -E 's/^href="(.*)"$/\1/' \
+        | sort -u)
+    if [ -z "$assets" ]; then
+        return 1
+    fi
+    printf '"tag_name": "%s"\n' "$tag"
+    printf '%s\n' "$assets" | while IFS= read -r path; do
+        printf '"browser_download_url": "https://github.com%s"\n' "$path"
+    done
 }
 
 extract_tag_name() {
