@@ -68,6 +68,7 @@ with Client.from_path(camp="my-camp") as client:
 | Manage timers the model set | `session.timers`, `session.cancel_timer`, `timer_fired` events |
 | Stop work | `turn.cancel`, `session.stop` |
 | List providers and models | `providers`, `models`, `refresh_models`, `preflight` |
+| Check whether a provider keeps what it is sent on this machine | `ProviderInfo.on_device` |
 | Check the installed Obey | `capabilities`, `refresh_capabilities`, `status` |
 
 Closing a client ends its `obey` child processes. It never stops a session;
@@ -176,7 +177,7 @@ A real program might ask a person instead of using a fixed list.
 ```python
 import asyncio
 
-from obey import AsyncClient
+from obey import AsyncClient, EventKind
 
 
 async def main() -> None:
@@ -186,16 +187,17 @@ async def main() -> None:
         )
         async with stream:
             async for event in stream:
-                print(event.kind)
+                if event.kind is EventKind.MESSAGE_DELTA and event.delta is not None:
+                    print(event.delta.text, end="", flush=True)
             result = await stream.result()
-        print(result.text)
+        print(f"\n{result.usage.output_tokens} output tokens")
 
 
 asyncio.run(main())
 ```
 
-Some providers only return the final answer. Then the stream has no
-`message_delta` events.
+Some providers return only the final answer. Then the stream has no
+`message_delta` events and `stream.fidelity` is `final_only`.
 
 ## Handle errors
 
@@ -229,8 +231,8 @@ cannot do what you asked, the call fails with `unsupported_protocol` or
 | Platform | Status |
 | --- | --- |
 | Linux | Tested, including against the released Obey 0.13.0 |
-| macOS | Not yet verified |
-| Windows | Not yet verified. On timeout or close the CLI is stopped without a graceful shutdown step |
+| macOS | Tested on macOS 26.5 arm64 with Python 3.11 and 3.13, including against an installed Obey CLI 0.12.0 with a 0.13.0 development daemon ([evidence](https://github.com/Obedience-Corp/obey-python-sdk/blob/main/docs/native-macos-evidence.md)) |
+| Windows | Not yet verified. On timeout or close the CLI is killed without a graceful shutdown step |
 
 ## Source and API reference
 

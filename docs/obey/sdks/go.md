@@ -93,6 +93,7 @@ when the answer arrives.
 | Manage timers the model set | `Session.Timers`, `Session.CancelTimer`, `EventTimerFired` events |
 | Stop work | `Turn.Cancel`, `Session.Stop` |
 | List providers and models | `Client.Providers`, `Client.Models`, `Client.RefreshModels`, `Client.Preflight` |
+| Check whether a provider keeps what it is sent on this machine | `ProviderInfo.OnDevice` |
 | Check the installed Obey | `Client.Capabilities`, `Client.RefreshCapabilities`, `Client.Status` |
 
 `Client.Close` ends this client's `obey` child processes. It never stops a

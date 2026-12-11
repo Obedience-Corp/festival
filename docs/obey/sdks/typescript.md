@@ -68,6 +68,7 @@ in the daemon.
 | Manage timers the model set | `session.timers`, `session.cancelTimer`, `timer_fired` events |
 | Stop work | `turn.cancel`, `session.stop` |
 | List providers and models | `client.providers`, `client.models`, `client.refreshModels`, `client.preflight` |
+| Check whether a provider keeps what it is sent on this machine | `ProviderInfo.onDevice` |
 | Check the installed Obey | `client.capabilities`, `client.refreshCapabilities`, `client.status` |
 
 Every method takes `signal?: AbortSignal` for cancellation. Aborting a call
@@ -229,9 +230,9 @@ cannot do what you asked, the call fails with `unsupported_protocol` or
 
 | Platform | Status |
 | --- | --- |
-| Linux | Tested against the released Obey 0.13.0 |
-| macOS | Same code path as Linux, not yet tested on a Mac |
-| Windows | Unverified. Graceful shutdown is unsupported |
+| Linux | Tested against stable Obey 0.13.0 ([evidence](https://github.com/Obedience-Corp/obey-typescript-sdk/blob/main/docs/integration-evidence.md)) |
+| macOS | Tested on macOS 26.5 arm64, Node.js 24.12, Obey CLI 0.12.0 ([evidence](https://github.com/Obedience-Corp/obey-typescript-sdk/blob/main/docs/integration-evidence.md)) |
+| Windows | Unverified; graceful shutdown is unsupported |
 
 ## Source and API reference
 
