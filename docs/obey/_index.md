@@ -33,4 +33,5 @@ These guides describe **Obey v0.2.3**, used with Festival v0.3.25.
 - [Everyday use]({{< ref "/obey/usage" >}}): observe sessions, run prompts, and use the developer commands.
 - [Troubleshooting]({{< ref "/obey/troubleshooting" >}}): resolve installation, connection, provider, and session problems.
 - [Local model servers]({{< ref "/obey/local-models" >}}): connect your own llama.cpp server, with a Qwen4 example.
+- [SDKs]({{< ref "/obey/sdks" >}}): drive Obey from your own Go, Python, or TypeScript program.
 - [obey reference]({{< ref "/cli-reference/obey" >}}) and [ob reference]({{< ref "/cli-reference/ob" >}}): command syntax and flags.

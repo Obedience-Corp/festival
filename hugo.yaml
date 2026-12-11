@@ -197,6 +197,7 @@ menu:
       identifier: obey
       weight: 44
     - name: Overview
+      identifier: obey-overview
       parent: obey
       url: /obey/
       weight: 1
@@ -216,6 +217,22 @@ menu:
       parent: obey
       url: /obey/troubleshooting/
       weight: 5
+    - name: SDKs
+      parent: obey
+      url: /obey/sdks/
+      weight: 6
+    - name: Go SDK
+      parent: obey
+      url: /obey/sdks/go/
+      weight: 7
+    - name: Python SDK
+      parent: obey
+      url: /obey/sdks/python/
+      weight: 8
+    - name: TypeScript SDK
+      parent: obey
+      url: /obey/sdks/typescript/
+      weight: 9
 
     - name: Plugin Marketplace
       identifier: plugins
@@ -262,6 +279,7 @@ menu:
       weight: 53
 
     - name: obey
+      identifier: cli-reference-obey
       parent: cli-reference
       url: /cli-reference/obey/
       weight: 54

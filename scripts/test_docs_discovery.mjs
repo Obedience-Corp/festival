@@ -15,8 +15,15 @@ const pluginRoutes = [
   '/plugins/camp-leverage-all/',
   '/plugins/fest-direction/',
 ];
+const sdkRoutes = [
+  '/obey/sdks/',
+  '/obey/sdks/go/',
+  '/obey/sdks/python/',
+  '/obey/sdks/typescript/',
+];
 const newRoutes = [
   ...pluginRoutes,
+  ...sdkRoutes,
   '/getting-started/festival-manager/',
   '/guides/everyday-development/',
   '/use-cases/incident-investigation/',
@@ -219,7 +226,7 @@ test('documentation menu exposes new routes and the agent hub exposes deep setup
 });
 
 test('curated hubs do not append duplicate automatic child lists', () => {
-  for (const route of ['/getting-started/', '/use-cases/', '/plugins/', agentHubRoute]) {
+  for (const route of ['/getting-started/', '/use-cases/', '/plugins/', '/obey/sdks/', agentHubRoute]) {
     assert.doesNotMatch(page(route), /<div style="margin-bottom: 0\.5rem;">/i, `automatic child list leaked into ${route}`);
   }
 });
@@ -252,6 +259,7 @@ test('touched pages have resolvable local links, assets, and anchors', () => {
     '/getting-started/',
     agentHubRoute,
     '/use-cases/',
+    '/obey/',
     ...changedAuthoredRoutes,
     cliRoute,
   ];
