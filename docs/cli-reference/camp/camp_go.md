@@ -20,6 +20,8 @@ Usage patterns:
   camp go f         Jump to festivals/
   camp go design    Jump to an exact pin name
   camp go p api     Fuzzy search projects/ for "api"
+  camp go WI-a1b2c3 Jump to a workitem by ref (a single-file workitem
+                    jumps to the directory holding its file)
 
 Toggle behavior (no args):
   - From anywhere: jump to camp root, save current location
@@ -60,6 +62,7 @@ camp go [shortcut] [query...] [flags]
   camp go p             # Jump to projects/
   camp go design        # Jump to exact pin "design"
   camp go p api         # Fuzzy find "api" in projects/
+  cgo WI-a1b2c3         # Jump to workitem WI-a1b2c3 from anywhere in the camp
   camp go p --print     # Print path (for shell scripts)
   cgo design            # Shell jump to exact pin "design"
   cgo t                 # Jump back after a pin jump
