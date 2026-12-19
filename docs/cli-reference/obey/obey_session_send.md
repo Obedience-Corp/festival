@@ -26,10 +26,18 @@ obey session send [session-selector] <message> [flags]
 ### Options
 
 ```
-  -c, --campaign string    campaign name or UUID (defaults to the campaign at the current working directory)
-      --file stringArray   attach a PNG, JPEG, or PDF; may be repeated
-  -h, --help               help for send
-      --mode string        override the session's execution mode; the override persists on the session for subsequent sends (for example: autonomous, supervised, plan, discussion, fest)
+  -c, --campaign string          campaign name or UUID (defaults to the campaign at the current working directory)
+      --client-ref string        opaque correlation token (at most 64 bytes)
+      --file stringArray         attach a PNG, JPEG, or PDF; may be repeated
+  -h, --help                     help for send
+      --idempotency-key string   required stable caller-owned durable submission key
+      --input string             read private prompt from - (stdin; machine mode)
+      --json                     emit versioned durable acceptance records
+      --mode string              override the session's execution mode; the override persists on the session for subsequent sends (for example: autonomous, supervised, plan, discussion, fest)
+      --model string             model for this turn; session default unchanged
+      --protocol-version int     machine send protocol version (requires --json) (default 1)
+      --timeout duration         wait timeout; zero disables (acceptance establishment remains bounded) (default 30m0s)
+      --wait                     wait for the accepted exact turn; cancellation detaches
 ```
 
 ### Options inherited from parent commands

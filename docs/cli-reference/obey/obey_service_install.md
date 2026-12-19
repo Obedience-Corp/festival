@@ -17,6 +17,9 @@ A daemon that is already running is left alone: the unit on disk is refreshed
 and the running process keeps serving until something restarts it, so upgrading
 obey never interrupts work in flight. Pass --restart to replace it now.
 
+A daemon the service did not start is left serving too. The service's own
+daemon stands by and takes over when that one exits; --restart hands over now.
+
 ```
 obey service install [flags]
 ```

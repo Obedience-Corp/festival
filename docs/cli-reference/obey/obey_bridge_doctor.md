@@ -15,7 +15,9 @@ obey bridge doctor [flags]
 ### Options
 
 ```
-  -h, --help   help for doctor
+  -h, --help      help for doctor
+      --json      render the --runtime report as JSON
+      --runtime   report running CLI, daemon, hook paths, and wrapper versions without changing configuration
 ```
 
 ### Options inherited from parent commands

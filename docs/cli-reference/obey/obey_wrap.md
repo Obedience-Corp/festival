@@ -36,3 +36,4 @@ obey wrap <command> [args...] [flags]
 
 * [obey](../obey/)	 - CLI for managing your agentic organization
 * [obey wrap shell-init](../obey_wrap_shell-init/)	 - Print optional shell functions for grok, claude, and codex
+* [obey wrap shims](../obey_wrap_shims/)	 - Write, remove, and check the PATH shims that wrap claude, codex, and grok

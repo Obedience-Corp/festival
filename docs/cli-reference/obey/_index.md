@@ -1,10 +1,10 @@
 ---
 title: "obey CLI"
-description: "Command reference generated from the public Obey v0.2.3 stable binary."
+description: "Command reference generated from the public Obey v0.14.0 stable binary."
 weight: 54
 ---
 
-These command pages are generated from the **public Obey v0.2.3 stable binary**.
+These command pages are generated from the **public Obey v0.14.0 stable binary**.
 Start with the [root command]({{< ref "/cli-reference/obey/obey" >}}),
 [session commands]({{< ref "/cli-reference/obey/obey_session" >}}), or
 [provider commands]({{< ref "/cli-reference/obey/obey_providers" >}}).
@@ -15,7 +15,7 @@ The companion developer CLI has its own [ob reference]({{< ref "/cli-reference/o
 ## Updating this reference
 
 Download the public stable binary for your platform from the
-[v0.2.3 release](https://github.com/Obedience-Corp/obey-releases/releases/tag/v0.2.3)
+[v0.14.0 release](https://github.com/Obedience-Corp/obey-releases/releases/tag/v0.14.0)
 and verify it against that release's checksums. From a Festival checkout, run:
 
 ```sh

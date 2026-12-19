@@ -24,6 +24,7 @@ obey turn show <turn-id> [flags]
 ```
   -c, --campaign string   campaign name or UUID
       --diagnostics       include authorized provider execution identifiers
+      --errors-json       emit structured read failures (requires --json)
   -h, --help              help for show
       --json              output versioned stable JSON
 ```

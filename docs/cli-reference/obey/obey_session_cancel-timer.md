@@ -1,22 +1,30 @@
 ---
-title: "obey session detach"
-linkTitle: "obey session detach"
-description: "Detach a session from its parent"
+title: "obey session cancel-timer"
+linkTitle: "obey session cancel-timer"
+description: "Cancel one of a session's timers"
 ---
 
-## obey session detach
+## obey session cancel-timer
 
-Detach a session from its parent
+Cancel one of a session's timers
 
 ```
-obey session detach <session-id> [flags]
+obey session cancel-timer <session> <timer-number> [flags]
+```
+
+### Examples
+
+```
+  obey session cancel-timer 1a2b3c4d 3
 ```
 
 ### Options
 
 ```
   -c, --campaign string   campaign name or UUID (defaults to the campaign at the current working directory)
-  -h, --help              help for detach
+      --errors-json       emit structured read failures (requires --json)
+  -h, --help              help for cancel-timer
+      --json              output the cancelled timer as JSON
 ```
 
 ### Options inherited from parent commands

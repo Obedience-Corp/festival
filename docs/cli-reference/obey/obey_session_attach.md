@@ -1,16 +1,16 @@
 ---
 title: "obey session attach"
 linkTitle: "obey session attach"
-description: "Attach to a live session stream"
+description: "Read transcript history and follow live activity"
 ---
 
 ## obey session attach
 
-Attach to a live session stream
+Read transcript history and follow live activity
 
 ### Synopsis
 
-Attach to a live session with transcript backfill, a high-water marker, and live activity.
+Read a session’s transcript backfill and live activity without sending input. Press Ctrl+C to stop watching; the session continues. Use obey chat for an interactive conversation. --json preserves the daemon stream, including its high-water marker.
 
 ```
 obey session attach [session-selector] [flags]
@@ -33,6 +33,7 @@ obey session attach [session-selector] [flags]
   -h, --help                    help for attach
       --json                    output attach stream as newline-delimited JSON
       --no-backfill             skip transcript backfill and attach to live activity
+      --protocol-version int    opt into versioned observation records (requires --json) (default 1)
 ```
 
 ### Options inherited from parent commands

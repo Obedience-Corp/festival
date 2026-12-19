@@ -27,8 +27,10 @@ obey session approvals [flags]
 
 ```
   -c, --campaign string   campaign name or UUID (defaults to the campaign at the current working directory)
+      --errors-json       emit structured read failures (requires --json)
   -h, --help              help for approvals
       --json              output pending approvals as JSON
+      --session string    filter by exact session ID
 ```
 
 ### Options inherited from parent commands

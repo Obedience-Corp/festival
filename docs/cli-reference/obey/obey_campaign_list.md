@@ -1,16 +1,16 @@
 ---
 title: "obey campaign list"
 linkTitle: "obey campaign list"
-description: "List watched campaigns"
+description: "List watched camps"
 ---
 
 ## obey campaign list
 
-List watched campaigns
+List watched camps
 
 ### Synopsis
 
-Query the daemon for watched campaigns.
+Query the daemon for watched camps.
 
 In a terminal, this opens a searchable browser (same quality bar as camp list).
 Piped or non-interactive output prints a table that drops columns as the
@@ -25,9 +25,9 @@ obey campaign list [flags]
 
 ```
   -h, --help          help for list
-      --org string    filter campaigns by org
-      --tag strings   filter campaigns by tag (repeatable; all tags must match)
-      --tui           browse campaigns interactively (default on a TTY; table if stdout is not a TTY)
+      --org string    filter camps by org
+      --tag strings   filter camps by tag (repeatable; all tags must match)
+      --tui           browse camps interactively (default on a TTY; table if stdout is not a TTY)
 ```
 
 ### Options inherited from parent commands
@@ -40,4 +40,4 @@ obey campaign list [flags]
 
 ### SEE ALSO
 
-* [obey campaign](../obey_campaign/)	 - Manage campaigns
+* [obey campaign](../obey_campaign/)	 - Inspect watched camps

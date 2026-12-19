@@ -19,9 +19,10 @@ obey doctor [flags]
 ### Options
 
 ```
-      --capture   write a contributable hardware capability record to the current directory and exit
-  -h, --help      help for doctor
-      --json      emit a machine-readable health and CLI capability report
+      --capabilities-only   report CLI protocols without health checks, daemon access, or config initialization (requires --json)
+      --capture             write a contributable hardware capability record to the current directory and exit
+  -h, --help                help for doctor
+      --json                emit a machine-readable health and CLI capability report
 ```
 
 ### Options inherited from parent commands

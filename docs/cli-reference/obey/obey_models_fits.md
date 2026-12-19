@@ -10,8 +10,9 @@ Show which installed models fit on this node, and how well
 
 ### Synopsis
 
-Print one row per installed model with the context tier obey would pin for it
-and an honest fit label.
+Print one row per installed model with the numeric context candidate and its
+configured preference label. Fit is an estimate for that configuration and the
+reported snapshot, not a discovered physical maximum.
 
 Memory fit is necessary and not sufficient. A large model on a node with no
 accelerator technically fits and is an order of magnitude below interactive
@@ -21,7 +22,7 @@ silent degradation this design rejects.
   fits    the footprint at that tier is inside the budget with room to spare
   tight   it fits, but leaves no room for a second resident model
   slow    it fits, but this node has no accelerator for a model this size
-  no fit  it does not fit at that tier; the largest tier that would is named
+  no fit  the selected candidate is not estimated to fit observed constraints
   unknown obey could not read this model's header, so it claims no tier and
           no fit for it rather than printing the class default as if it had
           been verified

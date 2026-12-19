@@ -1,7 +1,7 @@
 ---
 title: "Troubleshoot Obey"
 description: "Resolve missing commands, daemon connection failures, provider setup, and session discovery problems."
-weight: 4
+weight: 8
 ---
 
 # Troubleshoot Obey
@@ -19,8 +19,7 @@ Install with `festival install obey` if the package is absent. Open a new
 terminal after installation. Check the paths reported by Festival before
 replacing a binary that may belong to another installation.
 
-The v0.2.3 package's `ob --version` prints `0.1.0`; that is its internal binary
-version. `festival status` reports the Obey package receipt.
+`ob --version` prints `0.1.0`; that is its internal binary version. `festival status` reports the Obey package receipt.
 
 ## The daemon is unreachable
 
@@ -89,6 +88,18 @@ terminal, and relaunch the provider. Reconcile existing sessions with
 already-running terminal a new input channel. An undelivered note means the
 provider did not receive a sent message.
 
+## A model pool is slow or a machine is missing
+
+```sh
+obey pools status
+obey doctor
+```
+
+Both show which machine has the problem. For a machine reached over SSH, check
+that `ssh HOST true` works without a prompt. See
+[model pools]({{< ref "/obey/model-pools" >}}) and the
+[error codes]({{< ref "/obey/machines" >}}#error-codes).
+
 ## An update has not changed the running daemon
 
 ```sh
@@ -104,8 +115,6 @@ the Festival suite.
 
 ## macOS blocks a downloaded binary
 
-The [Obey v0.2.3 release notes](https://github.com/Obedience-Corp/obey-releases/releases/tag/v0.2.3)
-state that these macOS artifacts are not Developer ID signed or notarized.
-macOS may require **Open Anyway** after a direct download. Confirm the release
+Obey's macOS binaries are not Developer ID signed or notarized. macOS may require **Open Anyway** after a direct download. Confirm the release
 source and checksum before allowing the binary; daemon configuration cannot
 resolve an operating-system execution block.

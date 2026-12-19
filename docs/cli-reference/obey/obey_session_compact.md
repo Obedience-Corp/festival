@@ -1,27 +1,33 @@
 ---
 title: "obey session compact"
 linkTitle: "obey session compact"
-description: "Ask a session to compact its in-flight context"
+description: "Compact a session's context"
 ---
 
 ## obey session compact
 
-Ask a session to compact its in-flight context
+Compact a session's context
 
 ### Synopsis
 
-Request compaction of a session's context.
+Compact a session's context.
 
-This sets a flag the session's RUNNING turn consumes at its next tool round. It
-does not compact anything by itself, and this command does not claim otherwise.
+Between replies, obey summarises the saved conversation with the session's own
+model and carries on from the summary. The command waits for that to finish and
+prints the size before and after. The saved transcript is not changed; only what
+the model is sent next.
 
-Compaction targets the in-flight payload of an active turn, so a session with
-nothing running is refused rather than queued: there is no payload to shrink
-yet, and pretending the request was banked would be a promise the daemon has not
-made.
+During a reply, this instead sets a flag the RUNNING turn consumes at its next
+tool round. It does not compact anything by itself in that case, and the command
+says so.
 
-Not every provider can compact. Where one cannot, the daemon refuses with the
-reason rather than accepting a request it will never act on.
+A compaction is refused, never queued, when a message is waiting in the
+session's queue or another compaction is already running. A message sent while a
+compaction runs is queued and starts when it ends.
+
+Not every session can be compacted. A session that wraps an external agent keeps
+its own context, and the daemon refuses with the reason rather than accepting a
+request it will never act on.
 
 ```
 obey session compact [session-selector] [flags]

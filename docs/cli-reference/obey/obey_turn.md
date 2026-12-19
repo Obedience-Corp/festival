@@ -30,6 +30,7 @@ Inspect durable turn state and make explicit, fenced recovery decisions.
 
 * [obey](../obey/)	 - CLI for managing your agentic organization
 * [obey turn attempts](../obey_turn_attempts/)	 - List immutable attempts for a durable turn
+* [obey turn cancel](../obey_turn_cancel/)	 - Cancel exactly one durable turn
 * [obey turn reconcile](../obey_turn_reconcile/)	 - Ask the adapter for authoritative recovery evidence
 * [obey turn resolve](../obey_turn_resolve/)	 - Explicitly resolve a recovery-required turn
 * [obey turn show](../obey_turn_show/)	 - Show one durable turn

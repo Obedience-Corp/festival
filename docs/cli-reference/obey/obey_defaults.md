@@ -36,5 +36,4 @@ This is read-only. It never writes a file and never changes a default.
 ### SEE ALSO
 
 * [obey](../obey/)	 - CLI for managing your agentic organization
-* [obey defaults adopt](../obey_defaults_adopt/)	 - Take a newer defaults set (not implemented in this release)
-* [obey defaults status](../obey_defaults_status/)	 - Report the defaults this binary carries and whether a newer set exists
+* [obey defaults status](../obey_defaults_status/)	 - Report carried defaults and comparison availability

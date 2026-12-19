@@ -25,6 +25,9 @@ It then waits for the outgoing process to exit and the replacement to answer on
 the socket, rather than reporting success on the first Ping, which the outgoing
 daemon answers until its drain is done.
 
+A daemon the service did not start is asked to drain, and the service's own
+daemon takes over from it.
+
 With no unit installed it refuses instead of starting an unsupervised daemon.
 
 ```

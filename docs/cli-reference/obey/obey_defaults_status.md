@@ -1,22 +1,21 @@
 ---
 title: "obey defaults status"
 linkTitle: "obey defaults status"
-description: "Report the defaults this binary carries and whether a newer set exists"
+description: "Report carried defaults and comparison availability"
 ---
 
 ## obey defaults status
 
-Report the defaults this binary carries and whether a newer set exists
+Report carried defaults and comparison availability
 
 ### Synopsis
 
-Print each shipped defaults artifact with its version, content hash, and what
-it decides.
+Print the defaults carried by this binary: artifact versions, content hashes,
+and their purpose. The starter model set is computed for this node's budget.
 
-This command REPORTS drift and never applies it. Taking a newer set is
-"obey defaults adopt", which is not implemented in this release: adopting
-requires a source of newer defaults, and where that source lives is a
-distribution question this release does not answer.
+This release has no published-defaults source, so it cannot determine whether
+newer defaults exist. The JSON published_known field reports that limitation.
+This command is read-only.
 
 ```
 obey defaults status [flags]

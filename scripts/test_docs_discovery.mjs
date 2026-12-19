@@ -15,6 +15,11 @@ const pluginRoutes = [
   '/plugins/camp-leverage-all/',
   '/plugins/fest-direction/',
 ];
+const obeyGuideRoutes = [
+  '/obey/chat/',
+  '/obey/model-pools/',
+  '/obey/machines/',
+];
 const sdkRoutes = [
   '/obey/sdks/',
   '/obey/sdks/go/',
@@ -23,6 +28,7 @@ const sdkRoutes = [
 ];
 const newRoutes = [
   ...pluginRoutes,
+  ...obeyGuideRoutes,
   ...sdkRoutes,
   '/getting-started/festival-manager/',
   '/guides/everyday-development/',

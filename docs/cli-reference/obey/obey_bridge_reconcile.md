@@ -17,6 +17,7 @@ obey bridge reconcile [flags]
 ```
       --dry-run   show live candidates without registering them
   -h, --help      help for reconcile
+  -v, --verbose   show each successfully reconciled session
 ```
 
 ### Options inherited from parent commands

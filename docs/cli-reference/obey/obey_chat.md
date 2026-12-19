@@ -1,16 +1,18 @@
 ---
 title: "obey chat"
 linkTitle: "obey chat"
-description: "Interactive chat attached to an agent session"
+description: "Open the conversation workspace"
 ---
 
 ## obey chat
 
-Interactive chat attached to an agent session
+Open the conversation workspace
 
 ### Synopsis
 
-Conversation-first view of one agent session: transcript backfill, live streaming, sends, and inline approvals. Without a selector it uses the campaign's current session (obey session use) or the only active session.
+Open a conversation workspace with New and Sessions. An explicit selector opens exactly that session; otherwise a saved current session is selected when available. Opening chat creates no session, and an arbitrary sole session is never selected automatically.
+
+Use F2 for Sessions, F3 for New and F4 for model settings. The first explicit send in New creates the session with the displayed settings. Switching conversations preserves local drafts and never stops another session. Ctrl+C twice quits this client; the notice explains which local drafts and queues would be lost.
 
 ```
 obey chat [session-selector] [flags]
@@ -27,7 +29,7 @@ obey chat [session-selector] [flags]
 ### Options
 
 ```
-  -c, --campaign string   campaign name or UUID (defaults to current directory's campaign)
+  -c, --campaign string   camp name or UUID (defaults to current directory's camp)
   -h, --help              help for chat
 ```
 

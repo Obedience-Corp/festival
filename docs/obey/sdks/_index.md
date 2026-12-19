@@ -1,7 +1,7 @@
 ---
 title: "Obey SDKs"
 description: "Build Go, Python, and TypeScript programs on the Obey daemon: run prompts, keep durable sessions, answer tool approvals, and watch a camp."
-weight: 6
+weight: 9
 hideChildList: true
 ---
 

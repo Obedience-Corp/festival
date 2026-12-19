@@ -25,4 +25,5 @@ View per-agent resource usage
 ### SEE ALSO
 
 * [obey](../obey/)	 - CLI for managing your agentic organization
+* [obey usage rollup](../obey_usage_rollup/)	 - Roll up tokens and cost by model, provider, machine, member or agent
 * [obey usage summary](../obey_usage_summary/)	 - Show token and execution-time usage for one agent

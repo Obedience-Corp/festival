@@ -15,15 +15,17 @@ obey session stop [session-selector] [flags]
 ### Options
 
 ```
-  -a, --agent string      filter --where targets by agent name
-  -c, --campaign string   campaign name or UUID (defaults to the campaign at the current working directory)
-  -g, --group string      filter --where targets by group ID
-  -h, --help              help for stop
-      --mode string       filter --where targets by execution mode
-  -p, --provider string   filter --where targets by provider
-      --tree              stop session and all descendants
-      --where string      batch stop filter; currently supports status=<status>
-      --yes               confirm stopping multiple sessions selected by --where
+  -a, --agent string           filter --where targets by agent name
+  -c, --campaign string        campaign name or UUID (defaults to the campaign at the current working directory)
+  -g, --group string           filter --where targets by group ID
+  -h, --help                   help for stop
+      --json                   emit versioned single-target stop acknowledgement
+      --mode string            filter --where targets by execution mode
+      --protocol-version int   machine protocol version (requires --json) (default 1)
+  -p, --provider string        filter --where targets by provider
+      --tree                   stop session and all descendants
+      --where string           batch stop filter; currently supports status=<status>
+      --yes                    confirm stopping multiple sessions selected by --where
 ```
 
 ### Options inherited from parent commands

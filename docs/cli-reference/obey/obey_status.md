@@ -20,7 +20,9 @@ obey status [flags]
 ### Options
 
 ```
-  -h, --help   help for status
+  -h, --help                   help for status
+      --json                   emit versioned daemon capability records
+      --protocol-version int   machine status protocol version (requires --json) (default 1)
 ```
 
 ### Options inherited from parent commands

@@ -18,7 +18,7 @@ festival status
 ```
 
 Festival verifies the official marketplace metadata, downloads the platform
-archive, checks its checksum, and installs both binaries. Obey v0.2.3 has public
+archive, checks its checksum, and installs both binaries. Obey has public
 archives for macOS, Linux, and Windows on x64 and ARM64. Choose a supported
 Festival installation method for your platform; the Festival suite and Obey have
 separate release versions and platform packages.
@@ -32,7 +32,7 @@ obey version
 ob --version
 ```
 
-The `ob` binary in the v0.2.3 package reports its internal version as `0.1.0`.
+`ob` reports its own internal version, `0.1.0`.
 Use `festival status` to check the installed **Obey package** version and receipt.
 
 ## Check the daemon
@@ -91,6 +91,18 @@ ob config show
 
 Use a provider and model you have access to. These settings choose what **ob**
 uses; the daemon's default for other clients is configured separately.
+
+## Start a conversation
+
+Inside a camp, open chat, press **F4** to choose a provider and model, and send a
+message:
+
+```sh
+obey chat
+```
+
+See [chat]({{< ref "/obey/chat" >}}) for shortcuts and for continuing a
+conversation later.
 
 ## Run from your camp
 

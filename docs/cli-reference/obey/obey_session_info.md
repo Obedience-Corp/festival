@@ -16,6 +16,7 @@ obey session info [session-selector] [flags]
 
 ```
   -c, --campaign string   campaign name or UUID (defaults to the campaign at the current working directory)
+      --errors-json       emit structured read failures (requires --json)
   -h, --help              help for info
       --json              output session info as JSON
 ```

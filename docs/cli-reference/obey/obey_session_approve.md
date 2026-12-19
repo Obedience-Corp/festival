@@ -26,10 +26,13 @@ obey session approve <call-id> [flags]
 ### Options
 
 ```
-  -c, --campaign string   campaign name or UUID (defaults to the campaign at the current working directory)
-      --deny              deny the pending approval instead of approving it
-  -h, --help              help for approve
-      --reason string     reason to include with the approval decision
+  -c, --campaign string        campaign name or UUID (defaults to the campaign at the current working directory)
+      --deny                   deny the pending approval instead of approving it
+  -h, --help                   help for approve
+      --json                   emit versioned exact-scope approval decision records
+      --protocol-version int   machine approval protocol version (requires --json) (default 1)
+      --reason string          reason to include with the approval decision
+      --session string         raw exact session ID (machine mode; no selector lookup)
 ```
 
 ### Options inherited from parent commands
