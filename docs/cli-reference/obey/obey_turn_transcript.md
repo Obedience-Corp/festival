@@ -18,6 +18,7 @@ obey turn transcript <turn-id> [flags]
       --attempt string    restrict transcript to one attempt ID
   -c, --campaign string   campaign name or UUID
       --cursor string     resume from an opaque transcript cursor
+      --errors-json       emit structured read failures (requires --json)
   -h, --help              help for transcript
       --json              output versioned stable JSON
       --limit uint32      maximum entries to return

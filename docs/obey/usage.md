@@ -70,6 +70,19 @@ Replace `SESSION_ID` with a real ID from the list or command output. For scripts
 provide structured output. See the [session reference]({{< ref "/cli-reference/obey/obey_session" >}})
 for selectors, filtering, approvals, and lifecycle commands.
 
+For a conversation instead of single prompts, use
+[`obey chat`]({{< ref "/obey/chat" >}}).
+
+## See what you have used
+
+```sh
+obey usage rollup
+obey usage rollup --since 7d --by provider,model
+```
+
+This shows tokens and cost across every provider. A `~` before a cost means some
+of the work had no complete price, so the real figure can be higher.
+
 ## Use ob for developer tasks
 
 `ob` renders a prompt template and sends it to the same daemon. Common commands
@@ -137,8 +150,18 @@ is not a template-update command.
 
 ## Festival execution and judging
 
-`ob fest execute` runs Festival tasks through the daemon. Check
-`ob fest execute --help` before starting an execution run.
+`ob fest execute` runs a festival's tasks through the daemon, one after another.
+Try one task first, then start the whole run in the background:
+
+```sh
+ob fest execute --once
+ob fest execute --detach
+ob fest watch
+ob fest stop
+```
+
+`watch` follows the run, and Ctrl+C there leaves it working. `stop` ends the run
+and its agent session.
 
 `ob judge` is normally called by Fest with a structured checkpoint request on
 stdin. It is not a free-form chat command. To configure the hook in the

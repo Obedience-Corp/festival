@@ -1,16 +1,16 @@
 ---
 title: "obey state"
 linkTitle: "obey state"
-description: "Inspect daemon campaign state"
+description: "Inspect watched camp and festival state"
 ---
 
 ## obey state
 
-Inspect daemon campaign state
+Inspect watched camp and festival state
 
 ### Synopsis
 
-Inspect campaign and festival state tracked by the daemon.
+Inspect a snapshot of camp and festival state tracked by the daemon. Use status for daemon health or top for live agent sessions.
 
 ```
 obey state [flags]

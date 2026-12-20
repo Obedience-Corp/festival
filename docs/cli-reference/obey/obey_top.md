@@ -1,16 +1,16 @@
 ---
 title: "obey top"
 linkTitle: "obey top"
-description: "Live session cockpit for the current campaign"
+description: "Live session cockpit for the current camp"
 ---
 
 ## obey top
 
-Live session cockpit for the current campaign
+Live session cockpit for the current camp
 
 ### Synopsis
 
-Interactive fleet view of all agent sessions in the campaign: live status, drill-in attach, and approvals.
+Interactive view of agent sessions in the current camp: live status, drill-in activity, and approvals. Use chat for a conversation or observe for a printable activity feed.
 
 ```
 obey top [flags]
@@ -19,7 +19,7 @@ obey top [flags]
 ### Options
 
 ```
-  -c, --campaign string   campaign name or UUID (defaults to current directory's campaign)
+  -c, --campaign string   camp name or UUID (defaults to current directory's camp)
   -h, --help              help for top
 ```
 

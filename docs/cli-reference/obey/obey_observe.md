@@ -10,7 +10,9 @@ Observe recent and live session activity
 
 ### Synopsis
 
-Show recent daemon-backed session activity and optionally follow live activity.
+Show the last 20 daemon-backed activity events in the current camp, then exit. Use --follow to keep watching, or --tail 0 --follow for live activity only. Human output hides observation membership unless --lifecycle is set; transport hello/keepalive messages stay hidden. Dropped-event warnings are always shown. --json preserves the raw daemon responses.
+
+With --follow, --mode remains a live filter as sessions are created or change modes; it requires a daemon advertising watch_activity_mode. With no initial matches, observation stays open. Group, status and explicit session selectors remain conjunctive.
 
 ```
 obey observe [flags]
@@ -27,6 +29,7 @@ obey observe [flags]
       --json                   output activity responses as JSON
       --lifecycle              include session lifecycle events in human output
       --mode string            filter by execution mode
+      --protocol-version int   opt into versioned observation records (requires --json) (default 1)
       --selector stringArray   target selector: id:<session>, agent:<name>, @<name>, or session ID/prefix; may be repeated
       --session stringArray    filter by exact session ID; may be repeated
       --status stringArray     filter by session status; may be repeated

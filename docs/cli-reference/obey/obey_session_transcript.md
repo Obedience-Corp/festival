@@ -21,6 +21,7 @@ obey session transcript <session-selector> [flags]
 ```
   -c, --campaign string   campaign name or UUID (defaults to the campaign at the current working directory)
       --cursor string     resume from a previous transcript cursor
+      --errors-json       emit structured read failures (requires --json)
   -h, --help              help for transcript
       --json              output transcript response as JSON
       --limit uint32      maximum transcript entries to return

@@ -1,6 +1,6 @@
 ---
 title: "ob CLI"
-description: "Developer commands, configuration, templates, and session flags in the public Obey v0.2.3 package."
+description: "Developer commands, configuration, templates, and session flags in the public Obey v0.14.0 package."
 weight: 55
 ---
 
@@ -12,7 +12,7 @@ with `festival install obey`; this installs both commands. See
 [configuration]({{< ref "/obey/configuration" >}}), and
 [examples]({{< ref "/obey/usage" >}}).
 
-This reference follows the **Obey v0.2.3 public package**. Its `ob --version`
+This reference follows the **Obey v0.14.0 public package**. Its `ob --version`
 reports `0.1.0`; use the Festival package receipt to identify the release.
 Run `ob COMMAND --help` for command-specific details.
 
@@ -58,6 +58,7 @@ ob --provider claude-code --model sonnet plan spec.md --timeout 10m
 | `ob providers` | Open the provider profile manager. |
 | `ob doctor` | Diagnose configuration and daemon connectivity. |
 | `ob status` | Show daemon status and summary. |
+| `ob jobs` | Browse live `ob` sessions and open one in `obey chat`. `ob jobs list` prints them. |
 
 Supported settings keys are `provider`, `model`, `theme`, `socket_path`,
 `templates_dir`, `max_context_files`, `max_context_bytes`, and `quiet`.
@@ -112,6 +113,15 @@ session with `obey session stop id:SESSION_ID`.
 `ob fest execute [festival-selector]` starts the daemon-driven task loop. It
 accepts `--festival NAME_OR_ID`, `--once` to run only the next task, `--dry-run`
 to inspect bootstrap information, and `--json` for a JSON bootstrap snapshot.
+Ctrl+C stops the run and its agent session. With `--detach`, the command returns
+once the run has started and leaves it working.
+
+| Command | Purpose |
+| --- | --- |
+| `ob fest status` | Show whether the daemon is running a festival in this camp. |
+| `ob fest watch` | Follow a running festival. Ctrl+C stops watching and leaves it running. |
+| `ob fest stop` | Stop the run and its agent session, from any terminal. |
+
 A linked project is used when available; otherwise execution uses the festival
 directory. A project link is not required.
 

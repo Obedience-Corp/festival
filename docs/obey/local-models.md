@@ -129,6 +129,9 @@ In `obey chat`, press **F4**, press **Shift+Tab** to move to the provider field,
 choose `qwen4-local`, then press **Tab** and choose the model. The model list
 shows one provider's models at a time.
 
+If you have more than one machine that can run this model, put them in a
+[model pool]({{< ref "/obey/model-pools" >}}) and Obey shares the work between them.
+
 ## Why not the llamacpp provider type?
 
 Obey also has a `llamacpp` provider type that starts the server and manages GPU

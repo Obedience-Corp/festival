@@ -1,18 +1,18 @@
 ---
 title: "obey campaign"
 linkTitle: "obey campaign"
-description: "Manage campaigns"
+description: "Inspect watched camps"
 ---
 
 ## obey campaign
 
-Manage campaigns
+Inspect watched camps
 
 ### Synopsis
 
-Inspect daemon campaign state.
+Inspect the camps watched by the daemon.
 
-Use "campaign list" to inspect watched campaigns. Campaign registry mutations
+Use "obey campaign list" to inspect watched camps. Camp registry changes
 stay in the camp CLI (camp unregister, camp registry prune).
 
 ### Options
@@ -32,4 +32,4 @@ stay in the camp CLI (camp unregister, camp registry prune).
 ### SEE ALSO
 
 * [obey](../obey/)	 - CLI for managing your agentic organization
-* [obey campaign list](../obey_campaign_list/)	 - List watched campaigns
+* [obey campaign list](../obey_campaign_list/)	 - List watched camps

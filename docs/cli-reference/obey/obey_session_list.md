@@ -56,6 +56,7 @@ obey session list [flags]
       --auto-commit           filter sessions created by camp commit --auto-write
   -c, --campaign string       filter by campaign name or UUID
       --cursor string         resume from a previous list cursor
+      --ended-by-obey         list only sessions obey ended (process gone, not observed for 24h, or past sessions.abandon_after_seconds), including unassigned ones
   -g, --group string          filter by group ID
   -h, --help                  help for list
       --json                  output sessions as JSON

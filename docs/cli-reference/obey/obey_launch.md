@@ -10,7 +10,9 @@ Start a new provider-backed session through obey
 
 ### Synopsis
 
-Start a session that obey owns and drives.
+Start a session for the given provider using its configured model, without
+sending a prompt. Use obey run for a single prompt or obey chat for an
+interactive conversation. session create exposes the full creation controls.
 
 This is the acquisition path where obey launches the provider itself, as
 opposed to a bridge registering a session something else started. Both produce

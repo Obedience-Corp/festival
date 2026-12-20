@@ -213,26 +213,42 @@ menu:
       parent: obey
       url: /obey/usage/
       weight: 4
+    - name: Chat
+      parent: obey
+      url: /obey/chat/
+      weight: 5
+    - name: Local Models
+      parent: obey
+      url: /obey/local-models/
+      weight: 6
+    - name: Model Pools
+      parent: obey
+      url: /obey/model-pools/
+      weight: 7
+    - name: Several Machines
+      parent: obey
+      url: /obey/machines/
+      weight: 8
     - name: Troubleshooting
       parent: obey
       url: /obey/troubleshooting/
-      weight: 5
+      weight: 9
     - name: SDKs
       parent: obey
       url: /obey/sdks/
-      weight: 6
+      weight: 10
     - name: Go SDK
       parent: obey
       url: /obey/sdks/go/
-      weight: 7
+      weight: 11
     - name: Python SDK
       parent: obey
       url: /obey/sdks/python/
-      weight: 8
+      weight: 12
     - name: TypeScript SDK
       parent: obey
       url: /obey/sdks/typescript/
-      weight: 9
+      weight: 13
 
     - name: Plugin Marketplace
       identifier: plugins
