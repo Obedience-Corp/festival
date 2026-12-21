@@ -12,7 +12,7 @@ Read the [SDK overview]({{< ref "/obey/sdks" >}}) first for the shared concepts.
 ## Install
 
 ```sh
-go get github.com/Obedience-Corp/obey-go-sdk@v0.4.0
+go get github.com/Obedience-Corp/obey-go-sdk@latest
 ```
 
 Import the package:

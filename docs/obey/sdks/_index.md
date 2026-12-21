@@ -58,6 +58,10 @@ matches your program's language.
 None of the SDKs has runtime dependencies beyond its language's standard library.
 All three are 0.x releases, so the API may change in a minor version.
 
+To build an agent people can talk to, use the
+[Obey Voice Python SDK]({{< ref "/obey/sdks/voice-python" >}}). It is a separate
+package that runs Obey Voice and doesn't need the daemon.
+
 ## What you need
 
 - The `obey` CLI on your `PATH`. Install it with `festival install obey`. See
@@ -141,3 +145,4 @@ Each language page links to the full list.
 - [Go SDK]({{< ref "/obey/sdks/go" >}})
 - [Python SDK]({{< ref "/obey/sdks/python" >}})
 - [TypeScript SDK]({{< ref "/obey/sdks/typescript" >}})
+- [Obey Voice Python SDK]({{< ref "/obey/sdks/voice-python" >}})

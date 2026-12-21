@@ -88,6 +88,23 @@ terminal, and relaunch the provider. Reconcile existing sessions with
 already-running terminal a new input channel. An undelivered note means the
 provider did not receive a sent message.
 
+## A local model waits for another program
+
+If another program has the same model loaded with a smaller context than your
+session needs, Obey waits for it to unload. Obey never unloads a model that
+another program loaded. If the wait runs out, the error names the model and its
+loaded context.
+
+With Ollama, check what is loaded, then unload it:
+
+```sh
+ollama ps
+ollama stop MODEL
+```
+
+Obey 0.15.1 or later continues within about 10 seconds of the model unloading.
+Earlier versions time out instead, so unload the model and run the prompt again.
+
 ## A model pool is slow or a machine is missing
 
 ```sh
