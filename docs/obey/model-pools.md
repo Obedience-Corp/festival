@@ -62,6 +62,9 @@ it only on a machine that has enough:
 obey session create --provider qwen4 --model qwen4 --min-context 64k
 ```
 
+`obey run` takes the same `--min-context`. With `--json`, each result names the
+machine that served it, in `pool_member` and `node`.
+
 ## Watch and change it
 
 ```sh

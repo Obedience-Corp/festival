@@ -26,7 +26,7 @@ the product archives and checksums are [publicly downloadable](https://github.co
 You do not need source access or a GitHub login to install them through the
 official marketplace. Provider sign-in or API credentials are separate.
 
-These guides describe **Obey v0.14.0**.
+These guides describe **Obey v0.15.0**.
 
 - [Get started]({{< ref "/obey/getting-started" >}}): install, check the daemon, and choose a provider.
 - [Configuration]({{< ref "/obey/configuration" >}}): provider profiles, credentials, defaults, and per-camp settings.
