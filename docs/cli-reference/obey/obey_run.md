@@ -28,6 +28,7 @@ obey run [flags] [message]
   -h, --help                      help for run
       --input string              read the operator prompt from input source ('-' for stdin; requires --json)
       --json                      emit versioned obey.session.run NDJSON (default v1; requires --input -)
+      --min-context string        smallest context window the session needs, for example 65536 or 64k; a pool session is placed only on members that hold it
       --mode string               initial execution mode and send-mode override
   -m, --model string              model name (required)
       --protocol-version int      machine run protocol version (1 or 2; requires --json) (default 1)
