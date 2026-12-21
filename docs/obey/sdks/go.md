@@ -12,7 +12,7 @@ Read the [SDK overview]({{< ref "/obey/sdks" >}}) first for the shared concepts.
 ## Install
 
 ```sh
-go get github.com/Obedience-Corp/obey-go-sdk@v0.3.1
+go get github.com/Obedience-Corp/obey-go-sdk@v0.4.0
 ```
 
 Import the package:
@@ -31,6 +31,8 @@ import "github.com/Obedience-Corp/obey-go-sdk/pkg/obey"
   releases, `RunPrompt` and `StreamPrompt` work and the other methods return
   `unsupported_protocol`.
 - Obey 0.13.0 or later for session timers.
+- Obey 0.15.0 or later for pools, paired machines, usage totals, and
+  `MinContext`.
 
 ## Quick start
 
@@ -93,6 +95,9 @@ when the answer arrives.
 | Manage timers the model set | `Session.Timers`, `Session.CancelTimer`, `EventTimerFired` events |
 | Stop work | `Turn.Cancel`, `Session.Stop` |
 | List providers and models | `Client.Providers`, `Client.Models`, `Client.RefreshModels`, `Client.Preflight` |
+| Read pool health and free slots | `Client.Pools` |
+| List paired machines and what they last reported | `Client.Machines`, `Client.MachineStatus` |
+| Add up tokens and cost | `Client.UsageRollup` |
 | Check whether a provider keeps what it is sent on this machine | `ProviderInfo.OnDevice` |
 | Check the installed Obey | `Client.Capabilities`, `Client.RefreshCapabilities`, `Client.Status` |
 
@@ -357,6 +362,78 @@ Some providers only return the final answer. Then the stream has no deltas and
 `stream.Fidelity()` reports final-only output. Set `RequireLiveEvents` in
 `RunOptions` to fail before creating anything when live events are not
 available.
+
+## Run on a model pool
+
+A [model pool]({{< ref "/obey/model-pools" >}}) spreads work over the machines in it.
+To run on one, pass the pool's name as both the provider and the model.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	"github.com/Obedience-Corp/obey-go-sdk/pkg/obey"
+)
+
+func main() {
+	if err := run(context.Background()); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func run(ctx context.Context) error {
+	client, err := obey.NewClientFromPath(obey.WithCamp("my-camp"))
+	if err != nil {
+		return err
+	}
+	defer client.Close()
+
+	const pool = "team-pool"
+	status, err := client.Pools(ctx, pool)
+	if err != nil {
+		return err
+	}
+	for _, p := range status.Pools {
+		for _, m := range p.Members {
+			fmt.Printf("%s: %s, %d slots free\n", m.ID, m.Health, m.AvailableSlots)
+		}
+	}
+
+	result, err := client.RunPrompt(ctx, "Summarize the current project", &obey.RunOptions{
+		SessionOptions: obey.SessionOptions{Provider: pool, Model: pool, MinContext: 16384},
+	})
+	if err != nil {
+		return err
+	}
+	fmt.Println(result.Text)
+	fmt.Println("served by", result.PoolMember, "on", result.Node)
+
+	usage, err := client.UsageRollup(ctx, obey.UsageRollupRequest{Since: "24h", By: []string{"machine"}})
+	if err != nil {
+		return err
+	}
+	for _, row := range usage.Rows {
+		fmt.Println(row.Machine, row.TokensInput, row.TokensOutput)
+	}
+	return nil
+}
+```
+
+`MinContext` is the smallest context window, in tokens, the session needs. A pool
+session is placed only on members that have it. If none do, the call fails
+before a session is created.
+
+`Result.PoolMember` and `Result.Node` name the pool member and machine
+that served the turn. `Turn.Wait` sets them for every turn that ran on a pool.
+`RunPrompt` and `StreamPrompt` set them only when you name a camp,
+on the client or in `SessionOptions`. They are empty for hosted providers.
+
+Usage can be grouped by model, provider, machine, pool member, or agent. If a
+paired machine could not be read, it is listed in `usage.Unavailable`.
 
 ## Handle errors
 

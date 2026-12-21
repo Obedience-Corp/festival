@@ -33,6 +33,8 @@ npm install -D @types/node
   SDK never starts or configures the daemon.
 - Obey 0.12.0 or later for sessions, approvals, and observation, and 0.13.0
   or later for session timers.
+- Obey 0.15.0 or later for pools, paired machines, usage totals, and
+  `minContext`.
 
 ## Quick start
 
@@ -68,6 +70,9 @@ in the daemon.
 | Manage timers the model set | `session.timers`, `session.cancelTimer`, `timer_fired` events |
 | Stop work | `turn.cancel`, `session.stop` |
 | List providers and models | `client.providers`, `client.models`, `client.refreshModels`, `client.preflight` |
+| Read pool health and free slots | `client.pools` |
+| List paired machines and what they last reported | `client.machines`, `client.machineStatus` |
+| Add up tokens and cost | `client.usageRollup` |
 | Check whether a provider keeps what it is sent on this machine | `ProviderInfo.onDevice` |
 | Check the installed Obey | `client.capabilities`, `client.refreshCapabilities`, `client.status` |
 
@@ -195,6 +200,51 @@ console.log(`\n${result.usage.outputTokens} output tokens`);
 Some providers only return the final answer. Then the stream has no
 `message_delta` events, and `stream.fidelity` is `"final_only"`.
 
+## Run on a model pool
+
+A [model pool]({{< ref "/obey/model-pools" >}}) spreads work over the machines in it.
+To run on one, pass the pool's name as both the provider and the model.
+
+```ts
+import { ObeyClient } from "@obedience-corp/obey-sdk";
+
+const pool = "team-pool";
+
+await using client = ObeyClient.fromPath({ camp: "my-camp" });
+
+const { pools } = await client.pools(pool);
+for (const status of pools) {
+  for (const member of status.members) {
+    console.log(`${member.id}: ${member.health}, ${member.availableSlots} slots free`);
+  }
+}
+
+const result = await client.runPrompt("Summarize the current project", {
+  provider: pool,
+  model: pool,
+  minContext: 16_384,
+});
+console.log(result.text);
+console.log(`served by ${result.poolMember} on ${result.node}`);
+
+const usage = await client.usageRollup({ since: "24h", by: ["machine"] });
+for (const row of usage.rows) {
+  console.log(row.machine, row.tokensInput, row.tokensOutput);
+}
+```
+
+`minContext` is the smallest context window, in tokens, the session needs. A pool
+session is placed only on members that have it. If none do, the call fails
+before a session is created.
+
+`Result.poolMember` and `Result.node` name the pool member and machine
+that served the turn. `turn.wait` sets them for every turn that ran on a pool.
+`runPrompt` and `streamPrompt` set them only when you name a camp,
+on the client or the call. They are empty for hosted providers.
+
+Usage can be grouped by model, provider, machine, pool member, or agent. If a
+paired machine could not be read, it is listed in `usage.unavailable`.
+
 ## Handle errors
 
 Every error the SDK throws is an `ObeyError` with a `code`. Check for it with
@@ -230,7 +280,7 @@ cannot do what you asked, the call fails with `unsupported_protocol` or
 
 | Platform | Status |
 | --- | --- |
-| Linux | Tested against stable Obey 0.13.0 ([evidence](https://github.com/Obedience-Corp/obey-typescript-sdk/blob/main/docs/integration-evidence.md)) |
+| Linux | Tested against stable Obey 0.15.0 ([evidence](https://github.com/Obedience-Corp/obey-typescript-sdk/blob/main/docs/integration-evidence.md)) |
 | macOS | Tested on macOS 26.5 arm64, Node.js 24.12, Obey CLI 0.12.0 ([evidence](https://github.com/Obedience-Corp/obey-typescript-sdk/blob/main/docs/integration-evidence.md)) |
 | Windows | Unverified; graceful shutdown is unsupported |
 
