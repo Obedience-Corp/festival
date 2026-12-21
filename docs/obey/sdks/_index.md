@@ -16,6 +16,7 @@ The Obey SDKs let your own program drive the Obey daemon. With them you can:
 - List and cancel the timers an agent sets.
 - Watch activity across a camp, including sessions people started in their own terminal.
 - Fill a provider and model picker in your own UI.
+- Run on a model pool, see which machine served each turn, and add up usage.
 
 Each SDK runs the installed `obey` CLI as its transport. Your program never
 talks to a provider directly, and it never reads provider credentials. Those
@@ -66,6 +67,7 @@ All three are 0.x releases, so the API may change in a minor version.
 - Obey 0.12.0 or later for sessions, approvals, and observation. Older
   releases only run one-shot prompts.
 - Obey 0.13.0 or later for session timers.
+- Obey 0.15.0 or later for model pools, paired machines, and usage totals.
 
 Check what you have with `obey --version`.
 

@@ -33,6 +33,8 @@ the same import name, so do not install both in one environment.
   SDK never starts, stops, or configures the daemon.
 - Obey 0.12.0 or later for sessions, approvals, and observation, and 0.13.0
   or later for session timers.
+- Obey 0.15.0 or later for pools, paired machines, usage totals, and
+  `min_context`.
 
 ## Quick start
 
@@ -68,6 +70,9 @@ with Client.from_path(camp="my-camp") as client:
 | Manage timers the model set | `session.timers`, `session.cancel_timer`, `timer_fired` events |
 | Stop work | `turn.cancel`, `session.stop` |
 | List providers and models | `providers`, `models`, `refresh_models`, `preflight` |
+| Read pool health and free slots | `pools` |
+| List paired machines and what they last reported | `machines`, `machine_status` |
+| Add up tokens and cost | `usage_rollup` |
 | Check whether a provider keeps what it is sent on this machine | `ProviderInfo.on_device` |
 | Check the installed Obey | `capabilities`, `refresh_capabilities`, `status` |
 
@@ -199,6 +204,44 @@ asyncio.run(main())
 Some providers return only the final answer. Then the stream has no
 `message_delta` events and `stream.fidelity` is `final_only`.
 
+## Run on a model pool
+
+A [model pool]({{< ref "/obey/model-pools" >}}) spreads work over the machines in it.
+To run on one, pass the pool's name as both the provider and the model.
+
+```python
+from obey import Client, UsageRollupRequest
+
+POOL = "team-pool"
+
+with Client.from_path(camp="my-camp") as client:
+    for pool in client.pools(POOL).pools:
+        for member in pool.members:
+            print(f"{member.id}: {member.health}, {member.available_slots} slots free")
+
+    result = client.run_prompt(
+        "Summarize the current project", provider=POOL, model=POOL, min_context=16384
+    )
+    print(result.text)
+    print("served by", result.pool_member, "on", result.node)
+
+    usage = client.usage_rollup(UsageRollupRequest(since="24h", by=("machine",)))
+    for row in usage.rows:
+        print(row.machine, row.tokens_input, row.tokens_output)
+```
+
+`min_context` is the smallest context window, in tokens, the session needs. A pool
+session is placed only on members that have it. If none do, the call fails
+before a session is created.
+
+`Result.pool_member` and `Result.node` name the pool member and machine
+that served the turn. `turn.wait` sets them for every turn that ran on a pool.
+`run_prompt` and `stream_prompt` set them only when you name a camp,
+on the client or the call. They are empty for hosted providers.
+
+Usage can be grouped by model, provider, machine, pool member, or agent. If a
+paired machine could not be read, it is listed in `usage.unavailable`.
+
 ## Handle errors
 
 Every failure raises `ObeyError`. Its `code` is a stable string, and it carries
@@ -230,7 +273,7 @@ cannot do what you asked, the call fails with `unsupported_protocol` or
 
 | Platform | Status |
 | --- | --- |
-| Linux | Tested, including against the released Obey 0.13.0 |
+| Linux | Tested, including against the released Obey 0.15.0 |
 | macOS | Tested on macOS 26.5 arm64 with Python 3.11 and 3.13, including against an installed Obey CLI 0.12.0 with a 0.13.0 development daemon ([evidence](https://github.com/Obedience-Corp/obey-python-sdk/blob/main/docs/native-macos-evidence.md)) |
 | Windows | Not yet verified. On timeout or close the CLI is killed without a graceful shutdown step |
 
