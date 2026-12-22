@@ -27,7 +27,8 @@ The package is imported as `obey_voice`.
 - Python 3.11 or later, on macOS or Linux.
 - Obey Voice 0.7.0 or later on your `PATH`. The SDK refuses an older version.
 - [Ollama](https://ollama.com) with a model that supports tool calls, unless you
-  [use your own model](#use-your-own-model).
+  [use your own model](#use-your-own-model). We recommend `qwen4`, a 37 GB
+  download that uses about 25 GB of memory: `ollama pull qwen4`.
 
 The first session downloads the speech models if they aren't on the machine yet,
 so it takes longer to open.
@@ -48,7 +49,7 @@ def check_stock(item: str) -> str:
 agent = Agent(
     "Robin",
     "You run the stock room of a small cafe. Be brief.",
-    model="qwen3.8",
+    model="qwen4",
     tools=[check_stock],
 )
 
@@ -68,8 +69,8 @@ This prints the answer and saves the spoken version to `reply.wav`. Without
 asyncio, use `with agent.sync_session() as session:` and call `session.ask`
 directly.
 
-Small models sometimes answer without calling a tool. If that happens, try a
-larger one. `reply.tools` lists the calls that were made.
+Smaller models, such as `qwen3:8b`, need less memory but sometimes answer
+without calling a tool. `reply.tools` lists the calls that were made.
 
 Keep one session open for a whole conversation. Each session loads its own
 speech models, so opening one per question is slow.
