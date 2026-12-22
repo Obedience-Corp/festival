@@ -90,14 +90,14 @@ festival-installer:
     python3 {{normalize_script}} {{docs_root}}/festival
     echo "festival-installer docs generated"
 
-# Refresh Obey reference from the public v0.15.1 stable binary (no private source needed)
+# Refresh Obey reference from the public v0.15.2 stable binary (no private source needed)
 [no-cd]
 obey binary:
     #!/usr/bin/env bash
     set -euo pipefail
     binary={{quote(binary)}}
-    if [ "$("$binary" --version)" != "obey version 0.15.1" ]; then
-        echo "ERROR: use the public Obey v0.15.1 binary for this reference" >&2
+    if [ "$("$binary" --version)" != "obey version 0.15.2" ]; then
+        echo "ERROR: use the public Obey v0.15.2 binary for this reference" >&2
         exit 1
     fi
     mkdir -p {{docs_root}}/obey
