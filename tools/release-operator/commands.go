@@ -1032,6 +1032,12 @@ func runPreflight(ctx *repoContext, mode releaseMode) error {
 	}
 	fmt.Println()
 
+	fmt.Println("Scanning CLIs for known vulnerabilities:")
+	if err := ctx.just("test", "release-vulnerabilities"); err != nil {
+		return err
+	}
+	fmt.Println()
+
 	fmt.Println("Beginner-path smoke:")
 	if err := ctx.just("test", "beginner-path-smoke"); err != nil {
 		return err
