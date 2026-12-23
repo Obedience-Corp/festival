@@ -12,7 +12,7 @@ import tempfile
 import time
 
 REPO = "Obedience-Corp/marketplace"
-PACKAGES = ("camp-app", "festival", "festival-app")
+PACKAGES = ("camp-app", "festival", "festival-app", "obey-voice")
 VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\Z")
 REQUIRED_CHECK_IN_PROGRESS = re.compile(r'Required status check "[^"]+" is in progress\.?')
 

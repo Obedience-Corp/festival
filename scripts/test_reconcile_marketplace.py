@@ -261,7 +261,7 @@ class PublicationTests(unittest.TestCase):
             with patch.object(publisher, "reconcile", lambda package, version, path: calls.append((package, version))), \
                     patch.object(sys, "argv", argv):
                 publisher.main()
-        self.assertEqual(calls, [("camp-app", "latest"), ("festival", "latest"), ("festival-app", "latest")])
+        self.assertEqual(calls, [("camp-app", "latest"), ("festival", "latest"), ("festival-app", "latest"), ("obey-voice", "latest")])
 
     def test_resume_discards_untracked_manifest_before_detached_checkout(self):
         with tempfile.TemporaryDirectory() as directory:
