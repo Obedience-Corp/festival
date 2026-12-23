@@ -58,6 +58,13 @@ docs-profile:
 release-pins mode="stable":
     bash {{justfile_directory()}}/scripts/check_release_channel_tags.sh --require-bundle "{{mode}}"
 
+# Build the pinned CLIs with the release Go version and fail if they would ship a
+# known vulnerability that has a fix. Release preflight runs this before tagging.
+[no-cd]
+release-vulnerabilities:
+    PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s "{{justfile_directory()}}/scripts" -p 'test_scan_release_vulnerabilities.py'
+    PYTHONDONTWRITEBYTECODE=1 python3 "{{justfile_directory()}}/scripts/scan_release_vulnerabilities.py"
+
 # Run the no-network beginner path smoke against repo-local camp and fest binaries
 [no-cd]
 beginner-path-smoke:
