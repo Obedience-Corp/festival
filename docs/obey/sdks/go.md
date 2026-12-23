@@ -429,8 +429,8 @@ before a session is created.
 
 `Result.PoolMember` and `Result.Node` name the pool member and machine
 that served the turn. `Turn.Wait` sets them for every turn that ran on a pool.
-`RunPrompt` and `StreamPrompt` set them only when you name a camp,
-on the client or in `SessionOptions`. They are empty for hosted providers.
+For `RunPrompt` and `StreamPrompt` without a camp, this needs SDK 0.4.1 and
+Obey 0.15.2 or later. They are empty for hosted providers.
 
 Usage can be grouped by model, provider, machine, pool member, or agent. If a
 paired machine could not be read, it is listed in `usage.Unavailable`.

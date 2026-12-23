@@ -236,8 +236,8 @@ before a session is created.
 
 `Result.pool_member` and `Result.node` name the pool member and machine
 that served the turn. `turn.wait` sets them for every turn that ran on a pool.
-`run_prompt` and `stream_prompt` set them only when you name a camp,
-on the client or the call. They are empty for hosted providers.
+For `run_prompt` and `stream_prompt` without a camp, this needs SDK 0.4.1 and
+Obey 0.15.2 or later. They are empty for hosted providers.
 
 Usage can be grouped by model, provider, machine, pool member, or agent. If a
 paired machine could not be read, it is listed in `usage.unavailable`.
