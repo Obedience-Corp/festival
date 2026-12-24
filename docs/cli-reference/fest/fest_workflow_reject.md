@@ -17,9 +17,8 @@ to reject and request revisions.
 
 The feedback will be recorded in the workflow state for reference.
 
-In a standalone workflow (a WORKFLOW.md outside a festival) the step stays
-blocked after a rejection until the revised work is re-submitted with
-'fest workflow advance'.
+The step stays blocked after a rejection until the revised work is re-submitted
+with 'fest workflow advance', which asks you to decide again.
 
 --expect-step N refuses the rejection, changing nothing, unless the checkpoint
 is at step N.

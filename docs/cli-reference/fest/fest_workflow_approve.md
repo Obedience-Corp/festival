@@ -34,6 +34,14 @@ Auto approval:
     operator_attestation    : human must approve; --auto is refused and plain
                               manual approval requires an interactive TTY
 
+  approvals.mode changes who decides. Set it in .festival/config.yaml for the
+  workspace or in fest.yaml for one festival; fest.yaml wins.
+    judge (default)         : as described above
+    auto                    : the configured judge also decides
+                              operator_attestation checkpoints
+    human                   : a person decides every blocking checkpoint
+  Steps marked approval: human-required need a person in every mode.
+
   Presentation-like steps require non-empty evidence (e.g. output_specs/PRESENTATION.md)
   before the judge is invoked. Missing evidence blocks deterministically without a model call.
 
@@ -60,7 +68,8 @@ Auto approval:
   hooks.definitions.approval_judge hook in .festival/config.yaml. If neither is
   set, --auto fails closed and leaves the checkpoint unchanged.
 
-  Install the reference judge, then declare it in festivals/.festival/config.yaml
+  To choose and test a judge step by step, run 'fest hooks judge' in a terminal.
+  By hand: install the reference judge, then declare it in festivals/.festival/config.yaml
   (swap claude for grok, codex, or fx):
 
       go install github.com/Obedience-Corp/judge-agent/cmd/judge-agent@latest
