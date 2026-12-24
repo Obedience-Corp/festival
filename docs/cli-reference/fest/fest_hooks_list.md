@@ -37,4 +37,4 @@ fest hooks list [flags]
 
 ### SEE ALSO
 
-* [fest hooks](../fest_hooks/)	 - Inspect resolved lifecycle hooks
+* [fest hooks](../fest_hooks/)	 - Inspect lifecycle hooks and set up the approval judge

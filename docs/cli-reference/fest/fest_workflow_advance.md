@@ -19,7 +19,8 @@ This command:
 
 If the current step has a blocking checkpoint, advance records that the work
 is done and stops there, awaiting approval. Only 'fest workflow approve' moves
-past a checkpoint. After a rejection, advance re-submits the revised step.
+past a checkpoint. After you reject a step, advance re-submits the revision and
+you decide again. After an approval judge rejects one, use 'fest workflow judge'.
 
 ```
 fest workflow advance [flags]

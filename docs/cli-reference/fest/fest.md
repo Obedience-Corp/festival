@@ -61,7 +61,7 @@ Run 'fest understand' to learn the methodology before executing tasks.
 * [fest gates](../fest_gates/)	 - Manage quality gates - validation steps at sequence end
 * [fest gif](../fest_gif/)	 - Render a festival's execution as a GIF or MP4
 * [fest go](../fest_go/)	 - Navigate to festivals/ - use 'fgo' after shell-init setup
-* [fest hooks](../fest_hooks/)	 - Inspect resolved lifecycle hooks
+* [fest hooks](../fest_hooks/)	 - Inspect lifecycle hooks and set up the approval judge
 * [fest id](../fest_id/)	 - Show the festival ID for the current context
 * [fest index](../fest_index/)	 - Manage festival indices
 * [fest init](../fest_init/)	 - Initialize a new festival directory structure
