@@ -36,6 +36,7 @@
     "release:Obedience-Corp/camp:453536099",
     "release:Obedience-Corp/camp:467712162",
     "release:Obedience-Corp/camp:480758689",
+    "release:Obedience-Corp/camp:494490611",
     "release:Obedience-Corp/fest:387685145",
     "release:Obedience-Corp/fest:388074387",
     "release:Obedience-Corp/fest:390939833",
@@ -47,6 +48,7 @@
     "release:Obedience-Corp/fest:443747973",
     "release:Obedience-Corp/fest:449089883",
     "release:Obedience-Corp/fest:464072771",
+    "release:Obedience-Corp/fest:496052605",
     "release:Obedience-Corp/festival:384452138",
     "release:Obedience-Corp/festival:387718546",
     "release:Obedience-Corp/festival:390944237",
@@ -61,7 +63,8 @@
     "release:Obedience-Corp/festival:464247768",
     "release:Obedience-Corp/festival:470242104",
     "release:Obedience-Corp/festival:481259439",
-    "release:Obedience-Corp/festival:487733224"
+    "release:Obedience-Corp/festival:487733224",
+    "release:Obedience-Corp/festival:496366895"
   ],
   "spotlights": [
     "camp-workitems-2026-01",
@@ -83,6 +86,7 @@
     "2026-W49",
     "2026-W50",
     "2026-W51",
-    "2026-W52"
+    "2026-W52",
+    "2026-W53"
   ]
 }
