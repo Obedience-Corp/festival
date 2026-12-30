@@ -16,7 +16,22 @@ Walkthroughs, demos, and speed runs of Festival in real use. Find new videos on 
 .video-card .video-card__title{padding:.7rem .85rem;font-weight:600;line-height:1.3;font-size:.95rem;}
 </style>
 
-## Start Here
+## Tutorials
+
+New to Festival? Start with the full tutorial. It covers installing Festival, working in a camp every day, and planning a bigger feature. The others each cover one tool. You can also [watch them as a playlist](https://www.youtube.com/playlist?list=PLBRlhRPL1iJU).
+
+<div class="video-grid">
+<a class="video-card" href="https://youtu.be/BwVgOVyi6fY"><img loading="lazy" src="https://i.ytimg.com/vi/BwVgOVyi6fY/hqdefault.jpg" alt="Festival: Full Tutorial"><div class="video-card__title">Festival: Full Tutorial</div></a>
+<a class="video-card" href="https://youtu.be/XEbHF7rGI0Y"><img loading="lazy" src="https://i.ytimg.com/vi/XEbHF7rGI0Y/hqdefault.jpg" alt="camp: One Workspace for Your Projects, Ideas and AI Agents"><div class="video-card__title">camp: One Workspace for Your Projects, Ideas and AI Agents</div></a>
+<a class="video-card" href="https://youtu.be/kAnqxhTuZ3Y"><img loading="lazy" src="https://i.ytimg.com/vi/kAnqxhTuZ3Y/hqdefault.jpg" alt="fest: Plan, Run and Check Your AI Agent's Work"><div class="video-card__title">fest: Plan, Run and Check Your AI Agent's Work</div></a>
+<a class="video-card" href="https://youtu.be/2t4FEF7lrOc"><img loading="lazy" src="https://i.ytimg.com/vi/2t4FEF7lrOc/hqdefault.jpg" alt="Obey: Run AI Coding Agents in the Background"><div class="video-card__title">Obey: Run AI Coding Agents in the Background</div></a>
+<a class="video-card" href="https://youtu.be/vFJev3RNpZU"><img loading="lazy" src="https://i.ytimg.com/vi/vFJev3RNpZU/hqdefault.jpg" alt="Festival App: Manage Your AI Coding Agents in One Window"><div class="video-card__title">Festival App: Manage Your AI Coding Agents in One Window</div></a>
+<a class="video-card" href="https://youtu.be/g5Zr0Wq6GM0"><img loading="lazy" src="https://i.ytimg.com/vi/g5Zr0Wq6GM0/hqdefault.jpg" alt="Festival Activity: See Everything You've Worked On"><div class="video-card__title">Festival Activity: See Everything You've Worked On</div></a>
+<a class="video-card" href="https://youtu.be/Tw-UjhwYYUM"><img loading="lazy" src="https://i.ytimg.com/vi/Tw-UjhwYYUM/hqdefault.jpg" alt="Obey Pools: Use the Same Local Model on All Your Computers"><div class="video-card__title">Obey Pools: Use the Same Local Model on All Your Computers</div></a>
+<a class="video-card" href="https://youtu.be/_Qxz4yVSBkc"><img loading="lazy" src="https://i.ytimg.com/vi/_Qxz4yVSBkc/hqdefault.jpg" alt="Obey Voice: Full Tutorial"><div class="video-card__title">Obey Voice: Full Tutorial</div></a>
+</div>
+
+## Overviews
 
 <div class="video-grid">
 <a class="video-card" href="https://youtu.be/BXhD7zDU7u0"><img loading="lazy" src="https://i.ytimg.com/vi/BXhD7zDU7u0/hqdefault.jpg" alt="Festival App in 4 Minutes: AI Coding Agents That Run Until the Plan Is Done"><div class="video-card__title">Festival App in 4 Minutes: AI Coding Agents That Run Until the Plan Is Done</div></a>
