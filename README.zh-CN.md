@@ -16,6 +16,13 @@ Festival 有三个核心组件：
 
 > 如果你想要面向长期 AI 编程工作的本地优先工作流，可以先 Star 这个仓库，方便之后回来试用。
 
+## 观看教程
+
+<p align="center">
+  <a href="https://youtu.be/BwVgOVyi6fY"><img src="docs/images/full-tutorial.jpg" alt="在 YouTube 上观看 Festival 完整教程（英文，5 分 29 秒）" width="700"></a>
+</p>
+<p align="center"><em>Festival 完整教程（英文，5 分 29 秒）</em></p>
+
 ## 常见问题
 
 **这是一个编程代理吗？**

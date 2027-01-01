@@ -22,7 +22,17 @@ orchestration. You shape how agents work, see where they need attention, and
 refine the process for the next run. Plans, decisions, progress, and checks stay
 in files and Git, so you can inspect the work and continue in another session.
 
-[Install Festival](#install-festival) · [Install Festival App](#install-festival-app) · [Try it on one real goal](#get-started) · [See a completed build](#see-festival-in-action) · [How it works](#how-the-components-fit-together) · [简体中文](README.zh-CN.md)
+[Watch the tutorial](#watch-the-tutorial) · [Install Festival](#install-festival) · [Install Festival App](#install-festival-app) · [Try it on one real goal](#get-started) · [See a completed build](#see-festival-in-action) · [How it works](#how-the-components-fit-together) · [简体中文](README.zh-CN.md)
+
+## Watch the tutorial
+
+<p align="center">
+  <a href="https://youtu.be/BwVgOVyi6fY"><img src="docs/images/full-tutorial.jpg" alt="Watch the full Festival tutorial on YouTube (5:29)." width="700"></a>
+</p>
+
+Install Festival, work in a camp, and plan a bigger feature, in 5 and a half minutes.
+
+Short tutorials for each tool: [Camp](https://youtu.be/XEbHF7rGI0Y) · [Fest](https://youtu.be/kAnqxhTuZ3Y) · [Obey](https://youtu.be/2t4FEF7lrOc) · [Obey Pools](https://youtu.be/Tw-UjhwYYUM) · [Festival App](https://youtu.be/vFJev3RNpZU) · [Festival Activity](https://youtu.be/g5Zr0Wq6GM0)
 
 ## Install Festival
 
