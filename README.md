@@ -32,7 +32,7 @@ in files and Git, so you can inspect the work and continue in another session.
 
 Install Festival, work in a camp, and plan a bigger feature, in 5 and a half minutes.
 
-Short tutorials for each tool: [Camp](https://youtu.be/XEbHF7rGI0Y) · [Fest](https://youtu.be/kAnqxhTuZ3Y) · [Obey](https://youtu.be/2t4FEF7lrOc) · [Obey Pools](https://youtu.be/Tw-UjhwYYUM) · [Festival App](https://youtu.be/vFJev3RNpZU) · [Festival Activity](https://youtu.be/g5Zr0Wq6GM0)
+**[Watch the whole tutorial playlist](https://www.youtube.com/playlist?list=PLBRlhRPL1iJU)**, or pick one tool: [Camp](https://youtu.be/XEbHF7rGI0Y) · [Fest](https://youtu.be/kAnqxhTuZ3Y) · [Obey](https://youtu.be/2t4FEF7lrOc) · [Obey Pools](https://youtu.be/Tw-UjhwYYUM) · [Festival App](https://youtu.be/vFJev3RNpZU) · [Festival Activity](https://youtu.be/g5Zr0Wq6GM0)
 
 ## Install Festival
 
